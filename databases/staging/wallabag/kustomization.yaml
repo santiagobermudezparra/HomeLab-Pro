@@ -8,4 +8,3 @@ resources:
   - postgresql-cluster.yaml
   - backup-config.yaml
   - wallabag-backup-s3-secret.yaml
-  - scheduled-backup.yaml

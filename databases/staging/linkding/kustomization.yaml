@@ -7,7 +7,6 @@ resources:
   - backup-config.yaml
   - linkding-backup-s3-secret.yaml
   - r2-backup-configmap.yaml
-  - scheduled-backup.yaml
 
 replacements:
   - source:
