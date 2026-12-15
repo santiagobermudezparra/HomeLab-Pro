@@ -6,6 +6,7 @@ resources:
   - backup-config.yaml
   - n8n-backup-s3-secret.yaml
   - r2-backup-configmap.yaml
+  - scheduled-backup.yaml
 
 replacements:
   - source:
