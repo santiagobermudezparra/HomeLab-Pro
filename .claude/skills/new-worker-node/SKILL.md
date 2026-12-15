@@ -125,9 +125,9 @@ node-label:
 
 | Role | Hostname | IP | SSH |
 |------|----------|----|-----|
-| Control-plane | santi-standard-pc-i440fx-piix-1996 | 192.168.1.115 | local |
-| Worker 1 | homelab-worker-01 | 192.168.1.89 | `ssh homelab-worker1@192.168.1.89` |
-| Worker 2 | homelab-worker-02 | 192.168.1.68 | `ssh homelab-worker2@192.168.1.68` |
+| Control-plane | `<control-plane-ip>` |
+| Worker 1 | `<worker-1-ip>` |
+| Worker 2 | `<worker-2-ip>` |
 
 **Worker SSH password**: in `.env` → `WORKER_NODES_PSWD`
 

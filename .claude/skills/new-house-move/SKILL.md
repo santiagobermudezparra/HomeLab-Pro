@@ -3,12 +3,13 @@ name: new-house-move
 description: Recovery checklist for when the HomeLab cluster moves to a new house/network. Use this skill when the user says things like "I moved to a new house", "new house new network", "my IP changed", "services are down after moving", "status page shows everything red after move", "changed networks and cluster is broken". This handles DNS, CoreDNS, Cloudflare tunnel updates, and Pi-hole config after a network change.
 compatibility: kubectl, ssh, git
 ---
+> See also `.claude/skills/network-change-recovery` - the full, IP-free recovery runbook (CNI pod IPs, stale CiliumEndpoints, stuck Longhorn pods, Flux) and its scripts.
 
 # New House Move — HomeLab Recovery Skill
 
 ## Context
 
-**Cluster:** K3s on `santi@192.168.68.112` (control plane), workers at `192.168.68.110` and `192.168.68.111`
+**Cluster:** K3s. Discover the addresses at runtime with `scripts/discover-network.sh` (never hardcode them here).
 **Git:** `https://github.com/santiagobermudezparra/HomeLab-Pro`, all pushes from the server
 **Access pattern:**
 - **Traefik Ingress** services (internal): DNS must resolve to the Traefik LoadBalancer IP
@@ -144,9 +145,9 @@ All services should show `success=true` within 2 check cycles (~2 minutes).
 
 | Component | Value |
 |-----------|-------|
-| Control plane | `santi@192.168.68.112` |
-| Worker 01 | `192.168.68.111` |
-| Worker 02 | `192.168.68.110` |
-| Traefik LB | `192.168.68.110,192.168.68.111,192.168.68.112` |
+| Control plane | `<control-plane-ip>` |
+| Worker 1 | `<worker-1-ip>` |
+| Worker 2 | `<worker-2-ip>` |
+| Traefik LB | `$(kubectl get svc -n kube-system traefik -o jsonpath='{.status.loadBalancer.ingress[0].ip}')` |
 | CoreDNS custom CM | `coredns-custom` in `kube-system` |
 | Gatus status page | `https://status.watarystack.org` |
