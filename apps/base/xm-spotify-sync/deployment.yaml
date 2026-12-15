@@ -31,7 +31,7 @@ spec:
       containers:
         # Backend container (FastAPI)
         - name: backend
-          image: ghcr.io/santiagobermudezparra/xm-spotify-sync-backend:latest
+          image: ghcr.io/santiagobermudezparra/xmplaylist-backend:latest
           imagePullPolicy: Always
           ports:
             - name: backend
@@ -76,7 +76,7 @@ spec:
 
         # Frontend container (Flask)
         - name: frontend
-          image: ghcr.io/santiagobermudezparra/xm-spotify-sync-frontend:latest
+          image: ghcr.io/santiagobermudezparra/xmplaylist-frontend:latest
           imagePullPolicy: Always
           ports:
             - name: frontend
