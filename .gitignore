@@ -10,3 +10,4 @@ tls.key
 tasks/
 prd.json
 memory/.claude/worktrees/
+.claude/worktrees/
