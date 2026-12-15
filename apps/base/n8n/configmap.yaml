@@ -38,3 +38,7 @@ data:
   # Performance settings
   EXECUTIONS_PROCESS: "main"
   EXECUTIONS_MODE: "regular"
+
+  # Heap size for the Node.js runtime (n8n OOMs at the default heap)
+  NODE_OPTIONS: "--max-old-space-size=768"
+  N8N_RUNNERS_ENABLED: "false"

@@ -66,11 +66,11 @@ spec:
                   key: N8N_ENCRYPTION_KEY
           resources:
             requests:
-              memory: "250Mi"
+              memory: "512Mi"
               cpu: "100m"
             limits:
-              memory: "500Mi"
-              cpu: "500m"
+              memory: "1Gi"
+              cpu: "1"
           volumeMounts:
             - name: n8n-data
               mountPath: /home/node/.n8n
