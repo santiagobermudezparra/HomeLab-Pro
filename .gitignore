@@ -9,4 +9,4 @@ tls.key
 # Claude / Ralph working files — app-specific, not for version control
 tasks/
 prd.json
-memory/
+memory/.claude/worktrees/
