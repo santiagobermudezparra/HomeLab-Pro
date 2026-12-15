@@ -32,3 +32,28 @@ gsd -c                  # resume most recent session
 ```
 Useful flags: `--worktree [name]` (isolated git worktree), `--model <id>`, `--thinking <level>`,
 `--session <path|id>`, `--no-session`.
+
+
+## Connecting gsd to the local Qwen model (IQ3_XXS)
+
+`llama-server.exe` on this machine serves `Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS` on **port 50597**
+(64k context, jinja template, reasoning on) and requires an API key.
+
+Studio blocks tool access to its own credential storage, so I cannot read that key and should not.
+Instead gsd reads it from an **environment variable**: no secret is written to any config file or
+committed anywhere. `planning/models.json` (in this folder) defines the provider with
+`"apiKey": "LLAMA_API_KEY"` and the model id
+`Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002`, plus compat flags for llama.cpp
+(`supportsDeveloperRole: false`, `stripReasoningContent: true`).
+
+To activate it: set `LLAMA_API_KEY` to the contents of the llama-server key file for your user
+environment, copy `planning/models.json` into gsd's global agent config folder as `models.json`,
+restart the terminal, then:
+
+```powershell
+cd <this-repo>\planning
+gsd --model qwen-iq3-xxs --mode json -p "reply with exactly OK"
+```
+
+Expect a JSON line containing an assistant message. A 401 means the key file changed - redo the
+environment step. In the TUI: `/model` -> `qwen-local/qwen-iq3-xxs`.
